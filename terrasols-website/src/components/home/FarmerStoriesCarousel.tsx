@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useVideoLightbox, VideoLightbox } from "@/components/ui/VideoLightbox";
 import FarmerStoryCard from "@/components/ui/FarmerStoryCard";
 import { farmerStories } from "@/lib/farmer-stories";
 
@@ -13,7 +12,6 @@ if (typeof window !== "undefined") {
 }
 
 export default function FarmerStoriesCarousel() {
-  const lightbox = useVideoLightbox();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -61,14 +59,11 @@ export default function FarmerStoriesCarousel() {
             <FarmerStoryCard
               key={story.slug}
               story={story}
-              onPlay={() => lightbox.open(story.youtubeId)}
               className="w-full shrink-0 sm:w-[420px]"
             />
           ))}
         </div>
       </div>
-
-      <VideoLightbox id={lightbox.activeId} onClose={lightbox.close} />
     </section>
   );
 }
