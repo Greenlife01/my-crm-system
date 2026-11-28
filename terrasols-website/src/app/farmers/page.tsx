@@ -4,7 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import Card from "@/components/ui/Card";
 import Accordion from "@/components/ui/Accordion";
-import FarmerVideoGrid from "@/components/farmers/FarmerVideoGrid";
+import FarmerQuoteGrid from "@/components/farmers/FarmerQuoteGrid";
 import FarmerRegisterForm from "@/components/forms/FarmerRegisterForm";
 
 export const metadata: Metadata = {
@@ -121,7 +121,7 @@ export default function FarmersPage() {
             Farmer Testimonials
           </h2>
           <div className="mt-14">
-            <FarmerVideoGrid />
+            <FarmerQuoteGrid />
           </div>
         </div>
       </SectionWrapper>
