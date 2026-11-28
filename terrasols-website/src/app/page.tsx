@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import ImpactCounters from "@/components/home/ImpactCounters";
 import ProblemSection from "@/components/home/ProblemSection";
@@ -11,10 +12,17 @@ import CarbonNexSpotlight from "@/components/home/CarbonNexSpotlight";
 import InstagramGrid from "@/components/home/InstagramGrid";
 import BlogPreview from "@/components/home/BlogPreview";
 import SectionDivider from "@/components/ui/SectionDivider";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, websiteJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: pageAlternates("/"),
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <Hero />
       <SectionDivider fill="#F5F2EC" />
       <div className="relative">

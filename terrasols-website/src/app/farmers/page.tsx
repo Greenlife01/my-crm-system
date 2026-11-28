@@ -6,6 +6,8 @@ import Card from "@/components/ui/Card";
 import Accordion from "@/components/ui/Accordion";
 import FarmerVideoGrid from "@/components/farmers/FarmerVideoGrid";
 import FarmerRegisterForm from "@/components/forms/FarmerRegisterForm";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 const benefitAccents = ["#EF9F27", "#1D9E75", "#EF9F27", "#1D9E75"];
 
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
   title: "For Farmers",
   description:
     "Free basalt rock powder, spreading, lab testing, and carbon income for Indian smallholder farmers — at zero cost, with no change to your existing farming practices.",
+  alternates: pageAlternates("/farmers"),
 };
 
 const offerings = [
@@ -59,6 +62,7 @@ const faqs = [
 export default function FarmersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "For Farmers", path: "/farmers" }])} />
       <PageHero
         eyebrow="For Farmers"
         title="आपकी ज़मीन, आपकी कमाई"

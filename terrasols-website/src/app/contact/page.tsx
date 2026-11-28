@@ -5,15 +5,19 @@ import PageHero from "@/components/ui/PageHero";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import ContactTabs from "@/components/forms/ContactTabs";
 import { company, socialLinks } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Terrasols — for farmers, buyers, partners, and investors.",
+  alternates: pageAlternates("/contact"),
 };
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <PageHero eyebrow="Contact" title="Let's Talk" description="Tell us who you are, and we'll route you to the right team." />
 
       <SectionWrapper className="noise-overlay relative bg-soil-black py-24">

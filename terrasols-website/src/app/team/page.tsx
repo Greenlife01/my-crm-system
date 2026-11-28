@@ -7,16 +7,20 @@ import Card from "@/components/ui/Card";
 import Avatar from "@/components/ui/Avatar";
 import Marquee from "@/components/ui/Marquee";
 import { founders, advisoryBoard, fieldTeam, socialLinks } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Team",
   description:
     "Meet the Co-Founders, the Terrasols team, and the science advisory board behind Terrasols and Project Nirmatva.",
+  alternates: pageAlternates("/team"),
 };
 
 export default function TeamPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Team", path: "/team" }])} />
       <PageHero eyebrow="Our Team" title="The People Behind Terrasols" />
 
       <SectionWrapper className="bg-soil-black py-24">

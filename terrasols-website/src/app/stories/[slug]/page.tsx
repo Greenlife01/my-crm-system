@@ -4,6 +4,8 @@ import PageHero from "@/components/ui/PageHero";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import StoryStatBlock from "@/components/stories/StoryStatBlock";
 import { farmerStories } from "@/lib/farmer-stories";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 const FIELD_IMAGE = "https://images.unsplash.com/photo-1620200423727-8127f75d7f53?w=1600&q=80";
 
@@ -19,7 +21,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const story = farmerStories.find((s) => s.slug === slug);
   if (!story) return {};
-  return { title: `${story.name} — Farmer Story`, description: story.quoteEnglish };
+  return {
+    title: `${story.name} — Farmer Story`,
+    description: story.quoteEnglish,
+    alternates: pageAlternates(`/stories/${slug}`),
+  };
 }
 
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,6 +35,13 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Farmer Stories", path: "/stories" },
+          { name: story.name, path: `/stories/${story.slug}` },
+        ])}
+      />
       <PageHero
         eyebrow={`${story.village}, ${story.district}`}
         title={story.name}

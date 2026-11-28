@@ -9,6 +9,8 @@ import Card from "@/components/ui/Card";
 import ShareButtons from "@/components/blog/ShareButtons";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { getAllPosts, getPostBySlug, categoryLabels } from "@/lib/blog";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd, articleJsonLd } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -22,7 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return { title: post.title, description: post.excerpt };
+  return { title: post.title, description: post.excerpt, alternates: pageAlternates(`/blog/${slug}`) };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,6 +40,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
+      <JsonLd data={articleJsonLd(post)} />
       <SectionWrapper className="border-b border-border-subtle bg-earth-dark py-20">
         <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
           <Badge tone="teal">{categoryLabels[post.category]}</Badge>

@@ -5,11 +5,14 @@ import SectionWrapper from "@/components/ui/SectionWrapper";
 import Card from "@/components/ui/Card";
 import MilestoneTimeline from "@/components/about/MilestoneTimeline";
 import { timeline } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
     "How Manish Kumar and Vaibhav Tiwari co-founded Terrasols in July 2024 to bring Enhanced Rock Weathering to Indian smallholder farms.",
+  alternates: pageAlternates("/about"),
 };
 
 const principles = [
@@ -41,6 +44,7 @@ const whyCards = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
       <PageHero
         eyebrow="About Terrasols"
         title="We Started in a Field, Not a Boardroom."
