@@ -5,11 +5,14 @@ import SectionWrapper from "@/components/ui/SectionWrapper";
 import Card from "@/components/ui/Card";
 import { StatusBadge } from "@/components/ui/Badge";
 import { projects } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Our Work",
   description:
     "From Project Nirmatva's ERW deployment to AWD rice methane avoidance, biochar, I-REC issuance, sustainability consulting, and the CarbonNex platform.",
+  alternates: pageAlternates("/work"),
 };
 
 // Display-only metadata per project (icon/accent/metric), indexed to `projects` — content itself stays in site-data.ts.
@@ -25,6 +28,7 @@ const projectMeta = [
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Our Work", path: "/work" }])} />
       <PageHero
         eyebrow="Our Work"
         title="Six Projects. One Mission."

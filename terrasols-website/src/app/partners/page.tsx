@@ -5,10 +5,13 @@ import SectionWrapper from "@/components/ui/SectionWrapper";
 import Card from "@/components/ui/Card";
 import CarbonNexSpotlight from "@/components/home/CarbonNexSpotlight";
 import { partners } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Partners",
   description: "Terrasols' institutional partners — incubators, accelerators, and CSR programmes backing our science and field programme.",
+  alternates: pageAlternates("/partners"),
 };
 
 // Display-only metadata per partner (type/icon/accent), indexed to `partners` — content stays in site-data.ts.
@@ -24,6 +27,7 @@ const partnerMeta = [
 export default function PartnersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partners", path: "/partners" }])} />
       <PageHero
         eyebrow="Partners"
         title="Institutions That Back Our Work"

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import { company } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = { title: "Privacy Policy", alternates: pageAlternates("/privacy") };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="August 2025">
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy" }])} />
+      <LegalPage title="Privacy Policy" updated="August 2025">
       <p>
         {company.name} (&ldquo;Terrasols&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your
         privacy. This policy explains what information we collect through www.terrasols.earth, how we
@@ -47,6 +51,7 @@ export default function PrivacyPage() {
       <p>
         {company.name}, {company.location}. CIN: {company.cin}.
       </p>
-    </LegalPage>
+      </LegalPage>
+    </>
   );
 }

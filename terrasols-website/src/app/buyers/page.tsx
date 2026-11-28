@@ -6,11 +6,14 @@ import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import BuyerEnquiryForm from "@/components/forms/BuyerEnquiryForm";
 import SupplyPipelineChart from "@/components/buyers/SupplyPipelineChart";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "For Buyers",
   description:
     "Permanent, Isometric-verified Enhanced Rock Weathering carbon removal from Terrasols — scalable from 500 to 50,000 tonnes annually.",
+  alternates: pageAlternates("/buyers"),
 };
 
 const reasons = [
@@ -43,6 +46,7 @@ const reasons = [
 export default function BuyersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "For Buyers", path: "/buyers" }])} />
       <PageHero
         eyebrow="For Buyers"
         title="Permanent Carbon Removal. Verified. Scalable."

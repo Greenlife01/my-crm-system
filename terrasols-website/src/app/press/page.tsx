@@ -6,10 +6,13 @@ import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Marquee from "@/components/ui/Marquee";
 import { pressEvents, company } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Media & Press",
   description: "News mentions, event appearances, and press resources for Terrasols Solutions Private Limited.",
+  alternates: pageAlternates("/press"),
 };
 
 const newsMentions = [
@@ -21,6 +24,7 @@ const newsMentions = [
 export default function PressPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Media & Press", path: "/press" }])} />
       <PageHero
         eyebrow="Media & Press"
         title="News, Events, and Press Resources"

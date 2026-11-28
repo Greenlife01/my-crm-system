@@ -6,10 +6,13 @@ import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import CareerApplicationForm from "@/components/forms/CareerApplicationForm";
 import { openRoles, company } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Work With Us",
   description: "Open roles at Terrasols — build India's Enhanced Rock Weathering infrastructure with us.",
+  alternates: pageAlternates("/careers"),
 };
 
 const whyUs = [
@@ -30,6 +33,7 @@ const roleMeta = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Work With Us", path: "/careers" }])} />
       <PageHero
         eyebrow="Work With Us"
         title="Build the Climate Future of India With Us."

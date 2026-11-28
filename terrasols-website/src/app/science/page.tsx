@@ -4,11 +4,14 @@ import PageHero from "@/components/ui/PageHero";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import Card from "@/components/ui/Card";
 import ImageOverlayCard from "@/components/ui/ImageOverlayCard";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Science",
   description:
     "The chemistry behind Enhanced Rock Weathering, why the Deccan Traps basalt is uniquely suited to it, and how Terrasols verifies every tonne removed under Isometric EW Protocol v1.2.",
+  alternates: pageAlternates("/science"),
 };
 
 const mechanismSteps = [
@@ -50,6 +53,7 @@ const mrvPoints = [
 export default function SciencePage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Science", path: "/science" }])} />
       <PageHero
         eyebrow="The Science"
         title="The Most Rigorous Carbon Removal on Earth."

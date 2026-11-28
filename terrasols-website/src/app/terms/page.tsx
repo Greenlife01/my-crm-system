@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import { company } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms of Use" };
+export const metadata: Metadata = { title: "Terms of Use", alternates: pageAlternates("/terms") };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="August 2025">
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms of Use", path: "/terms" }])} />
+      <LegalPage title="Terms of Use" updated="August 2025">
       <p>
         These Terms of Use govern your access to and use of www.terrasols.earth, operated by{" "}
         {company.name} (CIN: {company.cin}). By using this site, you agree to these terms.
@@ -41,6 +45,7 @@ export default function TermsPage() {
 
       <h2>Governing Law</h2>
       <p>These terms are governed by the laws of India.</p>
-    </LegalPage>
+      </LegalPage>
+    </>
   );
 }

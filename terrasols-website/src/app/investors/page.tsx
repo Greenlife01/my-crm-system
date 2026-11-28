@@ -3,10 +3,13 @@ import { CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import InvestorDeckForm from "@/components/forms/InvestorDeckForm";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "For Investors",
   description: "Traction and market timing for Terrasols' pre-seed SAFE round — currently open.",
+  alternates: pageAlternates("/investors"),
 };
 
 const traction = [
@@ -22,6 +25,7 @@ const traction = [
 export default function InvestorsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "For Investors", path: "/investors" }])} />
       <PageHero
         eyebrow="For Investors"
         title="Backing India&apos;s Enhanced Rock Weathering Infrastructure"

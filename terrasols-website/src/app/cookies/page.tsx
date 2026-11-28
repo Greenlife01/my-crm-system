@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import { company } from "@/lib/site-data";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Cookie Policy" };
+export const metadata: Metadata = { title: "Cookie Policy", alternates: pageAlternates("/cookies") };
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Cookie Policy" updated="August 2025">
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Cookie Policy", path: "/cookies" }])} />
+      <LegalPage title="Cookie Policy" updated="August 2025">
       <p>
         This Cookie Policy explains how {company.name} uses cookies and similar technologies on
         www.terrasols.earth.
@@ -39,6 +43,7 @@ export default function CookiesPage() {
         </a>
         .
       </p>
-    </LegalPage>
+      </LegalPage>
+    </>
   );
 }

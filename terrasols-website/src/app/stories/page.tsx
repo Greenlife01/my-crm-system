@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import StoriesGrid from "@/components/stories/StoriesGrid";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageAlternates, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Farmer Stories",
   description: "Video stories from the farmers partnering with Terrasols across Madhya Pradesh.",
+  alternates: pageAlternates("/stories"),
 };
 
 export default function StoriesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Farmer Stories", path: "/stories" }])} />
       <PageHero
         eyebrow="Farmer Stories"
         title="Real Voices From the Field"
