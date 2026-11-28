@@ -15,4 +15,8 @@ export const mdxComponents: MDXComponents = {
       {...props}
     />
   ),
+  img: ({ alt = "", ...props }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img alt={alt} className="mt-6 w-full rounded-xl border border-border-subtle" {...props} />
+  ),
 };
