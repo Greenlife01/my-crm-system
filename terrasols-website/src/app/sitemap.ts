@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { farmerStories } from "@/lib/farmer-stories";
 
+export const dynamic = "force-static";
+
 const BASE_URL = "https://www.terrasols.earth";
 
 const staticRoutes = [
